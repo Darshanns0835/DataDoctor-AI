@@ -1,0 +1,1015 @@
+:root {
+  --coral: #ff5935;
+  --blue: #2c35d8;
+  --cream: #fff9ee;
+  --yellow: #fec530;
+  --mint: #3ddd97;
+  --pink: #fe9ec4;
+  --night: #14122a;
+  --nav: var(--night);
+  --nav2: #25224b;
+  --ink: var(--night);
+  --paper: white;
+  --bg: var(--cream);
+  --brand: var(--blue);
+  --hover: #1d23ac;
+  --accent: var(--blue);
+  --line: #c6c3d4;
+  --soft: #cef8e6;
+  --sub: #48465b;
+  --gold: var(--yellow);
+  --edge: var(--night);
+  --display: 'Arial Black', 'Helvetica Neue', system-ui, sans-serif;
+}
+:root[data-theme='dark'] {
+  --paper: #252338;
+  --bg: #19172b;
+  --ink: var(--cream);
+  --sub: #e1dfec;
+  --line: #5f5b79;
+  --soft: #254640;
+  --accent: #97f7d2;
+  --edge: #09081a;
+}
+body {
+  font-family: 'Helvetica Neue', Arial, system-ui, sans-serif;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+:focus-visible {
+  outline: 3px solid var(--night);
+  box-shadow: 0 0 0 6px white;
+  outline-offset: 0;
+}
+.landing,
+.welcome,
+.intake {
+  --ink: var(--night);
+  --bg: var(--cream);
+  --paper: white;
+  --sub: #48465b;
+  --accent: var(--blue);
+  --line: #dbd9e3;
+  --soft: #c2f8e4;
+  --edge: var(--night);
+  color-scheme: light;
+  color: var(--night);
+}
+.landing {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.landing :is(h1, h2, h3, p),
+.intake :is(h2, h3, p) {
+  margin: 0;
+}
+.landing :is(h1, h2, h3),
+.intake :is(h2, h3),
+.front-nav a,
+.aah {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+.landing h1:after,
+.welcome h1:after,
+.shell h1:after,
+.landing summary:after {
+  display: none;
+}
+.landing button,
+.intake button {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 18px;
+  font-weight: 750;
+  border: 0;
+  border-radius: 100px;
+  color: var(--night);
+  background: var(--yellow);
+  padding: 16px 30px;
+}
+.landing button:hover:not([disabled], [aria-disabled='true']),
+.intake button:hover:not(:disabled) {
+  filter: brightness(0.94);
+  text-decoration: underline;
+}
+.frame {
+  width: min(86.667%, 1248px);
+  margin: auto;
+}
+.coral-block {
+  background: var(--coral);
+  padding-bottom: 72px;
+}
+.front-nav,
+.slogan,
+.patient-top,
+.patient h2,
+.switcher,
+.closing .frame {
+  display: flex;
+  align-items: center;
+}
+.front-nav {
+  height: 90px;
+  gap: 32px;
+}
+.front-nav a {
+  margin-right: auto;
+  font-size: 24px;
+  color: var(--night);
+  letter-spacing: -0.035em;
+}
+.front-nav button {
+  padding: 0;
+  background: none;
+  font-size: 16px;
+}
+.front-nav .sign {
+  padding: 11px 22px;
+  border: 2px solid;
+}
+.slogan {
+  margin: 37px auto 0;
+  justify-content: space-between;
+}
+.slogan h1 {
+  font-size: clamp(45px, 6.85vw, 99px);
+  text-align: center;
+  line-height: 1;
+  letter-spacing: -0.061em;
+}
+.slogan .mascot,
+.aah {
+  width: 14.4%;
+  flex: none;
+}
+.aah {
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 4px solid;
+  transform: rotate(9deg);
+  font-size: clamp(18px, 2vw, 29px);
+  letter-spacing: -0.025em;
+}
+.landing .front-cta {
+  display: flex;
+  margin: 39px auto 36px;
+  background: var(--night);
+  color: white;
+  height: 60px;
+  font-size: 20px;
+  padding-inline: 35px;
+}
+.patient {
+  background: white;
+  border: 3px solid;
+  border-radius: 28px;
+  box-shadow: 14px 14px var(--night);
+  padding: 27px 28px 25px;
+}
+.patient-top {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.patient h2 {
+  font-size: 28px;
+  gap: 14px;
+  letter-spacing: -0.037em;
+}
+.patient h2 svg {
+  height: 52px;
+  width: 52px;
+  flex: none;
+}
+.switcher {
+  border: 3px solid;
+  padding: 4px;
+  border-radius: 100px;
+  flex: none;
+  gap: 4px;
+}
+.switcher button {
+  background: none;
+  padding: 0 22px;
+  height: 44px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.switcher [aria-pressed='true'] {
+  background: var(--night);
+  color: white;
+}
+.patient-scroll {
+  overflow: auto;
+}
+.patient table {
+  table-layout: fixed;
+  font-size: 18px;
+  min-width: 735px;
+}
+.patient th,
+.patient td {
+  background: white;
+  height: 56px;
+  padding: 0 7px 0 0;
+  white-space: nowrap;
+}
+.patient th {
+  border-bottom: 3px solid;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 800;
+  color: inherit;
+  padding-left: 14px;
+}
+.patient td span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 9px;
+}
+.patient td:last-child span {
+  display: inline-block;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+.patient td .well {
+  background: #b8f2d9;
+  font-weight: bold;
+}
+.patient td .fix {
+  background: var(--pink);
+  font-weight: bold;
+}
+.patient td .warn {
+  background: var(--yellow);
+  font-weight: bold;
+}
+.patient small {
+  margin-top: 20px;
+  font-size: 14px;
+}
+.blue-block {
+  background: var(--blue);
+  padding: 76px 0 33px;
+}
+.intake {
+  background: var(--blue);
+  color: white;
+}
+.intake h2 {
+  font-size: clamp(40px, 4.22vw, 61px);
+  line-height: 1.15;
+  margin-bottom: 30px;
+  letter-spacing: -0.055em;
+}
+.intake h2 svg {
+  width: 98px;
+  margin-left: 26px;
+  vertical-align: middle;
+}
+.intake .upload-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  margin: 0;
+}
+.intake .drop {
+  background: transparent;
+  min-height: 308px;
+  border: 4px dashed white;
+  color: white;
+  border-radius: 28px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.intake .drop.drag {
+  background: #14122a55;
+}
+.intake .drop h3 {
+  font-size: 38px;
+  color: white;
+}
+.intake .drop p {
+  color: white;
+  font-size: 16px;
+  margin: 12px 0 18px;
+  line-height: 1.4;
+}
+.intake .drop button + button {
+  margin-left: 8px;
+}
+.file-card {
+  position: relative;
+  color: var(--night);
+  background: var(--cream);
+  border-radius: 28px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.file-card .peek {
+  position: absolute;
+  width: 130px;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.waiting h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.waiting p,
+.file-card label {
+  font-size: 16px;
+}
+.waiting {
+  flex: 1;
+}
+.intake .wide {
+  background: var(--mint);
+  border: 3px solid var(--night);
+  font-size: 20px;
+  min-height: 62px;
+  opacity: 1;
+}
+.intake .sample-link {
+  background: transparent;
+  text-decoration: underline;
+  font-size: 16px;
+  color: var(--blue);
+  padding: 9px;
+}
+.intake .file-summary {
+  font-size: 15px;
+  background: none;
+  padding: 0;
+  gap: 8px;
+  flex: 1;
+}
+.file-summary strong {
+  flex: 1 1 75%;
+}
+.fine-print {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding-top: 18px;
+  flex-wrap: wrap;
+}
+.fine-print > small,
+.fine-print summary,
+.fine-print summary svg {
+  color: white;
+  font-size: 14px;
+}
+.fine-print details {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+.fine-print summary {
+  text-decoration: underline;
+}
+.fine-print .help-content {
+  background: var(--cream);
+  color: var(--night);
+  padding: 16px;
+  border-radius: 18px;
+}
+.sample-list {
+  color: var(--night);
+  margin-top: 25px;
+}
+.plan-block {
+  position: relative;
+  background: var(--cream);
+  padding: 91px 0 97px;
+}
+.plan-block h2 {
+  font-size: clamp(44px, 4.5vw, 65px);
+  text-align: center;
+  margin-bottom: 54px;
+  letter-spacing: -0.056em;
+}
+.project-link {
+  position: absolute;
+  top: 176px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  white-space: nowrap;
+  max-width: 85%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+}
+.plan-item {
+  background: var(--yellow);
+  border: 3px solid;
+  border-radius: 28px;
+  box-shadow: 11px 11px var(--night);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-1deg);
+  min-height: 611px;
+}
+.plan-item:nth-child(2) {
+  background: var(--mint);
+  transform: rotate(1deg);
+}
+.plan-item:nth-child(3) {
+  background: var(--pink);
+}
+.badge {
+  width: 96px;
+}
+.plan-item h3 {
+  font-size: clamp(25px, 2.7vw, 39px);
+  margin: 23px 0 22px;
+  letter-spacing: -0.04em;
+}
+.plan-item button {
+  width: 100%;
+  background: white;
+  border: 3px solid;
+  padding: 9px 11px;
+  font-size: 19px;
+  justify-content: start;
+  gap: 14px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.plan-item button[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+.plan-item b {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--night);
+  color: white;
+  border-radius: 50%;
+  font-size: 16px;
+}
+.plan-item strong {
+  margin-top: auto;
+  border-top: 3px dashed;
+  padding-top: 18px;
+  font-size: 18px;
+}
+.closing {
+  background: var(--night);
+  color: white;
+}
+.closing .frame {
+  min-height: 226px;
+  gap: 32px;
+}
+.closing .mascot {
+  width: 114px;
+}
+.closing h2 {
+  font-size: 42px;
+  letter-spacing: -0.025em;
+}
+.closing button {
+  margin-left: auto;
+  padding: 19px 32px;
+}
+@media (max-width: 1170px) {
+  .frame {
+    width: 91%;
+  }
+  .patient h2 {
+    font-size: 23px;
+  }
+  .patient td span {
+    padding: 8px;
+  }
+  .plan-grid {
+    gap: 22px;
+  }
+  .plan-item {
+    padding: 25px 17px;
+    min-height: 560px;
+  }
+  .plan-item strong {
+    font-size: 16px;
+  }
+  .intake .drop h3 {
+    font-size: 32px;
+  }
+  .file-card {
+    padding: 22px;
+  }
+}
+@media (max-width: 940px) {
+  .plan-item button {
+    font-size: 16px;
+    padding: 8px;
+    gap: 7px;
+  }
+  .plan-item b {
+    width: 30px;
+    height: 30px;
+  }
+  .plan-item {
+    min-height: 490px;
+  }
+  .badge {
+    width: 70px;
+  }
+  .patient-top {
+    flex-wrap: wrap;
+  }
+  .patient {
+    padding: 22px;
+  }
+  .switcher button {
+    font-size: 14px;
+    height: 36px;
+  }
+  .intake h2 svg {
+    width: 68px;
+  }
+  .intake .upload-layout {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .file-card .peek {
+    width: 102px;
+  }
+  .front-nav {
+    gap: 18px;
+  }
+  .closing .frame {
+    gap: 16px;
+  }
+}
+@media (max-width: 750px) {
+  .frame {
+    width: 90%;
+  }
+  .front-nav {
+    height: auto;
+    padding: 20px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .front-nav a {
+    font-size: 18px;
+  }
+  .front-nav button {
+    font-size: 13px;
+  }
+  .front-nav .sign {
+    padding: 8px 12px;
+  }
+  .slogan {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 40px;
+    margin-top: 20px;
+  }
+  .slogan h1 {
+    font-size: 9.6vw;
+    order: 3;
+    width: 100%;
+  }
+  .slogan .mascot,
+  .aah {
+    width: 26%;
+  }
+  .landing .front-cta {
+    margin: 24px auto;
+    height: 50px;
+    font-size: 17px;
+  }
+  .patient {
+    padding: 16px;
+    border-radius: 20px;
+    box-shadow: 7px 7px var(--night);
+  }
+  .patient h2 {
+    font-size: 20px;
+    gap: 8px;
+  }
+  .patient h2 svg {
+    width: 34px;
+    height: 34px;
+  }
+  .patient table {
+    font-size: 15px;
+    min-width: 600px;
+  }
+  .patient td,
+  .patient th {
+    height: 45px;
+  }
+  .patient td:last-child span {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .patient small {
+    font-size: 13px;
+  }
+  .coral-block {
+    padding-bottom: 48px;
+  }
+  .blue-block {
+    padding: 46px 0 30px;
+  }
+  .intake h2 {
+    font-size: 8vw;
+  }
+  .intake h2 svg {
+    width: 13%;
+    margin-left: 8px;
+  }
+  .intake .upload-layout,
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+  .intake .upload-layout {
+    gap: 78px;
+  }
+  .intake .drop {
+    min-height: 245px;
+  }
+  .intake .drop h3 {
+    font-size: 27px;
+  }
+  .intake .drop p {
+    font-size: 15px;
+  }
+  .intake .drop button {
+    padding: 13px 20px;
+  }
+  .plan-block {
+    padding: 52px 0;
+  }
+  .plan-block h2 {
+    font-size: 9vw;
+    margin-bottom: 22px;
+  }
+  .plan-grid {
+    gap: 30px;
+  }
+  .plan-item {
+    min-height: 0;
+    padding: 26px;
+  }
+  .plan-item strong {
+    margin-top: 15px;
+  }
+  .project-link {
+    display: block;
+    position: static;
+    transform: none;
+    text-align: center;
+    margin: 0 auto 24px;
+  }
+  .closing .frame {
+    padding: 32px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .closing .mascot {
+    width: 72px;
+  }
+  .closing h2 {
+    font-size: 28px;
+  }
+  .closing button {
+    margin: 0;
+  }
+}
+@media (max-width: 480px) {
+  .front-nav a {
+    flex-basis: 100%;
+  }
+  .front-nav .sign {
+    margin-left: auto;
+  }
+  .switcher button {
+    padding-inline: 16px;
+  }
+}
+@media (min-width: 1171px) {
+  .coral-block {
+    padding-bottom: 75px;
+  }
+  .blue-block {
+    padding-bottom: 24px;
+  }
+  .plan-block {
+    padding-bottom: 94px;
+  }
+  .slogan h1 {
+    letter-spacing: -0.068em;
+    -webkit-text-stroke: 1px var(--coral);
+  }
+}
+.welcome {
+  background: var(--coral);
+  grid-template-columns: repeat(2, minmax(0, 445px));
+  justify-content: center;
+  padding: 40px;
+  gap: 5vw;
+}
+.welcome section {
+  padding: 0;
+  background: none;
+  color: inherit;
+  align-items: center;
+  text-align: center;
+}
+.welcome .brand small {
+  color: var(--night);
+}
+.welcome section > .mascot {
+  width: min(55%, 220px);
+}
+.welcome .brand,
+.shell nav .brand {
+  color: var(--night);
+  font-family: var(--display);
+  font-weight: 900;
+}
+.brand svg.mascot {
+  padding: 0;
+  background: none;
+}
+.welcome h1,
+.welcome h2,
+.shell :is(h1, h2, h3) {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.welcome form,
+.auth-dialog {
+  background: var(--cream);
+  border: 3px solid var(--night);
+  border-radius: 26px;
+  box-shadow: 10px 10px var(--night);
+}
+.welcome form {
+  width: 100%;
+  padding: clamp(22px, 3vw, 42px);
+}
+.welcome form h2 {
+  margin-bottom: 24px;
+  font-size: 32px;
+}
+.welcome input {
+  border: 2px solid var(--night);
+}
+.welcome form button {
+  color: var(--night);
+  font-size: 16px;
+  border-radius: 40px;
+  padding: 10px;
+  background: none;
+}
+.welcome form button.wide {
+  border: 2px solid;
+  background: var(--yellow);
+  margin: 16px 0;
+  padding: 14px;
+}
+.welcome form button:hover {
+  background: var(--mint);
+}
+.welcome [role='alert'] {
+  color: #a51a21;
+  margin-bottom: 16px;
+}
+.auth-dialog {
+  width: min(450px, 90%);
+  padding: 0;
+  color: var(--night);
+}
+.auth-dialog::backdrop {
+  background: #14122ab8;
+}
+.welcome.embedded {
+  display: block;
+  min-height: 0;
+  background: none;
+  padding: 0;
+}
+.embedded section {
+  display: none;
+}
+.embedded form {
+  box-shadow: none;
+  border: 0;
+  padding-top: 56px;
+}
+.auth-dialog .dismiss {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  padding: 4px 12px;
+  font-size: 24px;
+}
+.shell nav {
+  background: var(--coral);
+  color: var(--night);
+  border-right: 3px solid;
+}
+.shell nav :is(a, button, summary, small, .tip, .identity) {
+  color: var(--night);
+  font-weight: 700;
+}
+.shell nav :is(.tip, .identity) {
+  background: var(--cream);
+  border: 2px solid;
+  border-radius: 16px;
+}
+.shell nav :is(a, button):hover,
+.shell nav [aria-current] {
+  background: var(--cream);
+  border-radius: 32px;
+}
+.shell nav [aria-current] {
+  box-shadow:
+    0 0 0 2px,
+    3px 4px;
+}
+.shell nav b {
+  background: var(--night);
+  color: white;
+}
+.shell header {
+  background: var(--paper);
+  border-bottom: 2px solid var(--edge);
+}
+.shell
+  :is(header button, header select, main button:not(.intake *), aside button) {
+  border-radius: 40px;
+}
+.shell main button:not(.quiet, .intake *, header *, td *, th *) {
+  border: 2px solid var(--edge);
+  box-shadow: 2px 2px var(--edge);
+}
+.shell main :is(section, form):not(.intake *, section *, form *),
+.shell aside,
+.shell .change-preview {
+  border: 2px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 5px 5px var(--edge);
+}
+.shell aside {
+  background: var(--bg);
+  padding: 28px;
+}
+.shell aside > .mascot {
+  width: 88px;
+}
+.shell .hero > .mascot {
+  width: 94px;
+  flex: none;
+}
+.shell h1 {
+  font-size: clamp(30px, 3vw, 48px);
+}
+.shell .hero {
+  gap: 14px;
+}
+.shell .stage-5 {
+  --band: var(--mint);
+}
+.shell .stage-6 {
+  --band: var(--pink);
+}
+.shell .stage-7 {
+  --band: var(--yellow);
+}
+.shell :is(.stage-5, .stage-6, .stage-7) .hero {
+  background: var(--band);
+  color: var(--night);
+  --sub: var(--night);
+  padding: 18px;
+  border: 2px solid;
+  border-radius: 20px;
+}
+.shell :is(.metrics, .cards, .issues) > section:nth-child(3n + 1) {
+  --tint: var(--yellow);
+}
+.shell :is(.metrics, .cards, .issues) > section:nth-child(3n + 2) {
+  --tint: var(--mint);
+}
+.shell :is(.metrics, .cards, .issues) > section:nth-child(3n) {
+  --tint: var(--pink);
+}
+.shell .metrics > section.metric {
+  background: var(--tint);
+  color: var(--night);
+  --ink: var(--night);
+  --sub: var(--night);
+  --accent: var(--night);
+}
+.shell :is(.cards, .issues) > section {
+  background: linear-gradient(var(--tint) 10px, var(--paper) 10px);
+  border: 2px solid var(--edge);
+  border-radius: 18px;
+  padding-top: 26px;
+}
+.shell .intake {
+  border: 3px solid var(--edge);
+  border-radius: 26px;
+  padding: 100px 24px 24px;
+  box-shadow: 6px 6px var(--edge);
+}
+.shell .intake .drop {
+  text-align: center;
+}
+.shell progress {
+  accent-color: var(--mint);
+}
+@media (max-width: 1150px) {
+  .shell .intake {
+    padding: 20px;
+  }
+  .shell .intake .upload-layout {
+    grid-template-columns: 1fr;
+    gap: 96px;
+  }
+}
+@media (max-width: 800px) {
+  .welcome {
+    grid-template-columns: minmax(0, 440px);
+    gap: 20px;
+    padding: 22px;
+  }
+  .welcome section > .mascot {
+    width: 92px;
+  }
+  .welcome h1 {
+    margin: 10px 0 0;
+    font-size: 30px;
+  }
+  .shell .hero > .mascot {
+    width: 60px;
+  }
+  .shell header button span {
+    display: none;
+  }
+  .shell .intake {
+    padding: 12px;
+  }
+  .shell .intake .drop h3 {
+    font-size: 28px;
+  }
+}
+.shell aside,
+.shell aside > p,
+.shell aside > .quiet {
+  color: var(--ink);
+}
+.shell aside > .quiet {
+  background: var(--paper);
+  border: 2px solid var(--edge);
+}
+.shell nav .services {
+  color: var(--night);
+  font-weight: 700;
+}
+.shell nav .services i {
+  outline: 1px solid var(--night);
+}
+.shell aside .services {
+  color: var(--ink);
+  font-size: 13px;
+}
+.shell aside .services i {
+  outline: 1px solid var(--ink);
+}

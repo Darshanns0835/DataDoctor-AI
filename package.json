@@ -1,0 +1,27 @@
+{
+  "name": "datadoctor",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "demo": "conda run -n datadoctor python -m pytest ml-engine/tests/test_demo.py -q",
+    "check:ready": "node scripts/readiness.mjs",
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w client",
+    "test": "npm test --workspaces && conda run -n datadoctor python -m pytest ml-engine/tests -q",
+    "test:e2e": "playwright test",
+    "verify": "npm run build && HOST_TESTS=1 npm test && npm run test:e2e",
+    "stop": "node scripts/dev.mjs stop",
+    "status": "node scripts/dev.mjs status"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
